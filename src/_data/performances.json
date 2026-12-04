@@ -1,0 +1,8 @@
+[
+  { "when": "upcoming", "date": "Spring 2027", "title": "Role name", "work": "Opera or musical title", "company": "Company or school", "venue": "Venue, city", "kind": "Opera", "sample": true },
+  { "when": "upcoming", "date": "May 2027", "title": "Degree recital", "work": "Arias, art song, and musical theatre", "company": "", "venue": "Recital hall, city", "kind": "Recital", "sample": true },
+  { "when": "upcoming", "date": "Summer 2027", "title": "Tenor soloist", "work": "Concert or oratorio title", "company": "Orchestra or choir", "venue": "Venue, city", "kind": "Concert", "sample": true },
+  { "when": "past", "date": "2026", "title": "Role name", "work": "Production title", "company": "Company or school", "venue": "City", "kind": "Musical Theatre", "sample": true },
+  { "when": "past", "date": "2026", "title": "Role name", "work": "Production title", "company": "Company or school", "venue": "City", "kind": "Opera", "sample": true },
+  { "when": "past", "date": "2025", "title": "Organist", "work": "Service or concert", "company": "Church or ensemble", "venue": "City", "kind": "Keyboard", "sample": true }
+]

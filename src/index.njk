@@ -1,0 +1,96 @@
+---
+layout: base.njk
+---
+<section class="stage" data-spot>
+  <div class="stage-light" aria-hidden="true"></div>
+  <div class="stage-in">
+    <div class="stage-copy">
+      <p class="kicker">Tenor · Actor · Musician</p>
+      <h1 class="billing"><span>Cody</span><span>Weber</span></h1>
+      <p class="lines">{% for l in site.lines %}<span>{{ l }}</span>{% endfor %}</p>
+      <p class="intro">{{ site.intro }}</p>
+      <div class="acts">
+        <a class="btn btn-gold" href="{{ '/media/' | url }}">Watch and listen</a>
+        <a class="btn btn-line" href="{{ '/resume/' | url }}">Résumé and headshots</a>
+      </div>
+    </div>
+    <figure class="portrait">
+      {% if site.headshot %}<img src="{{ site.headshot | url }}" alt="Cody Weber, tenor" width="900" height="1125">
+      {% else %}<div class="portrait-empty"><span class="mono">CW</span><span class="portrait-note">Headshot</span></div>{% endif %}
+    </figure>
+  </div>
+  <div class="curtain-rule" aria-hidden="true"></div>
+</section>
+
+<section class="next wrap">
+  <header class="sec-head">
+    <p class="kicker">Coming up</p>
+    <h2>Next on stage</h2>
+    <a class="sec-link" href="{{ '/schedule/' | url }}">Full schedule</a>
+  </header>
+  <ol class="bill">
+    {% for p in performances | upcoming %}
+    <li class="bill-row reveal">
+      <span class="bill-date">{{ p.date }}</span>
+      <span class="bill-main"><strong>{{ p.title }}</strong><em>{{ p.work }}</em></span>
+      <span class="bill-where">{{ p.company }}{% if p.company and p.venue %}<br>{% endif %}{{ p.venue }}</span>
+      <span class="bill-kind">{{ p.kind }}</span>
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+
+<section class="three">
+  <div class="wrap">
+    <header class="sec-head sec-head-center">
+      <p class="kicker">One musician</p>
+      <h2>Three stages</h2>
+    </header>
+    <div class="three-grid">
+      <a class="door reveal" href="{{ '/repertoire/#opera' | url }}">
+        <span class="door-num">I</span>
+        <span class="door-name">Opera</span>
+        <span class="door-text">Roles, arias, and the concert stage.</span>
+      </a>
+      <a class="door reveal" href="{{ '/repertoire/#theatre' | url }}">
+        <span class="door-num">II</span>
+        <span class="door-name">Musical Theatre</span>
+        <span class="door-text">The actor's side of the voice, from Golden Age to today.</span>
+      </a>
+      <a class="door reveal" href="{{ '/repertoire/#keyboard' | url }}">
+        <span class="door-num">III</span>
+        <span class="door-name">At the Keyboard</span>
+        <span class="door-text">Piano, organ, and other instruments.</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="feature wrap">
+  <div class="feature-media reveal">
+    {% set v = media.videos[0] %}
+    {% if v.youtube %}<iframe src="https://www.youtube-nocookie.com/embed/{{ v.youtube }}" title="{{ v.title }}" allowfullscreen loading="lazy"></iframe>
+    {% else %}<div class="screen"><span class="play" aria-hidden="true"></span><span class="screen-note">Featured performance video</span></div>{% endif %}
+  </div>
+  <div class="feature-copy reveal">
+    <p class="kicker">Featured</p>
+    <h2>{{ v.title }}</h2>
+    <p class="muted">{{ v.detail }}</p>
+    <a class="btn btn-line" href="{{ '/media/' | url }}">All video and audio</a>
+  </div>
+</section>
+
+<section class="casting">
+  <div class="wrap casting-in">
+    <div>
+      <p class="kicker">For casting directors and companies</p>
+      <h2>Audition materials</h2>
+    </div>
+    <ul class="casting-list">
+      <li><a href="{{ '/resume/' | url }}">Résumé <span>View or download</span></a></li>
+      <li><a href="{{ '/media/#photos' | url }}">Headshots <span>High resolution</span></a></li>
+      <li><a href="{{ '/repertoire/' | url }}">Repertoire <span>Roles and audition book</span></a></li>
+      <li><a href="{{ '/contact/' | url }}">Booking <span>Send an inquiry</span></a></li>
+    </ul>
+  </div>
+</section>

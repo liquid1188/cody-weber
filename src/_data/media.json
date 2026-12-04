@@ -1,0 +1,17 @@
+{
+  "videos": [
+    { "title": "Aria or song title", "detail": "Production or recital, year", "youtube": "" },
+    { "title": "Musical theatre selection", "detail": "Production, year", "youtube": "" }
+  ],
+  "audio": [
+    { "title": "Aria title", "detail": "Composer · with piano", "src": "" },
+    { "title": "Art song", "detail": "Composer · with piano", "src": "" },
+    { "title": "Organ or piano selection", "detail": "Cody at the keyboard", "src": "" }
+  ],
+  "photos": [
+    { "caption": "Headshot", "src": "" },
+    { "caption": "Production photo", "src": "" },
+    { "caption": "Production photo", "src": "" },
+    { "caption": "Recital", "src": "" }
+  ]
+}

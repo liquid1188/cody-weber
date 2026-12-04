@@ -1,0 +1,42 @@
+---
+layout: base.njk
+title: Schedule
+---
+<section class="page-head wrap">
+  <p class="kicker">Schedule</p>
+  <h1>Performances</h1>
+  <div class="filters" role="group" aria-label="Filter by kind">
+    <button class="chip is-on" data-filter="all">All</button>
+    <button class="chip" data-filter="Opera">Opera</button>
+    <button class="chip" data-filter="Musical Theatre">Musical Theatre</button>
+    <button class="chip" data-filter="Concert">Concert</button>
+    <button class="chip" data-filter="Recital">Recital</button>
+    <button class="chip" data-filter="Keyboard">Keyboard</button>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2 class="list-h">Upcoming</h2>
+  <ol class="bill" data-filterable>
+    {% for p in performances | upcoming %}
+    <li class="bill-row" data-kind="{{ p.kind }}">
+      <span class="bill-date">{{ p.date }}</span>
+      <span class="bill-main"><strong>{{ p.title }}</strong><em>{{ p.work }}</em></span>
+      <span class="bill-where">{{ p.company }}{% if p.company and p.venue %}<br>{% endif %}{{ p.venue }}</span>
+      <span class="bill-kind">{{ p.kind }}</span>
+    </li>
+    {% endfor %}
+  </ol>
+
+  <h2 class="list-h">Past</h2>
+  <ol class="bill bill-past" data-filterable>
+    {% for p in performances | past %}
+    <li class="bill-row" data-kind="{{ p.kind }}">
+      <span class="bill-date">{{ p.date }}</span>
+      <span class="bill-main"><strong>{{ p.title }}</strong><em>{{ p.work }}</em></span>
+      <span class="bill-where">{{ p.company }}{% if p.company and p.venue %}<br>{% endif %}{{ p.venue }}</span>
+      <span class="bill-kind">{{ p.kind }}</span>
+    </li>
+    {% endfor %}
+  </ol>
+</section>

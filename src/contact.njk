@@ -1,0 +1,30 @@
+---
+layout: base.njk
+title: Contact
+---
+<section class="page-head wrap">
+  <p class="kicker">Contact</p>
+  <h1>Booking and inquiries</h1>
+  <p class="muted page-sub">For casting, auditions, concerts, church and recital work, or anything else.</p>
+</section>
+
+<section class="wrap contact">
+  <form class="form" action="https://api.web3forms.com/submit" method="POST" data-key="{{ site.web3forms_key }}">
+    <input type="hidden" name="access_key" value="{{ site.web3forms_key }}">
+    <input type="hidden" name="subject" value="New inquiry from codyweber site">
+    <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off">
+    <label>Name<input name="name" required autocomplete="name"></label>
+    <label>Email<input name="email" type="email" required autocomplete="email"></label>
+    <label>Organization<input name="organization" autocomplete="organization"></label>
+    <label>About<select name="type"><option>Opera or theatre casting</option><option>Concert or recital</option><option>Church music or organ</option><option>Other</option></select></label>
+    <label class="full">Message<textarea name="message" rows="6" required></textarea></label>
+    <button class="btn btn-gold" type="submit">Send inquiry</button>
+    <p class="form-msg" role="status"></p>
+  </form>
+  <aside class="contact-side">
+    <h2>Follow</h2>
+    <ul>{% for s in site.social %}<li><a href="{{ s.url }}">{{ s.label }}</a></li>{% endfor %}</ul>
+    <h2>Representation</h2>
+    <p class="muted">Self-managed. Agent details go here when signed.</p>
+  </aside>
+</section>

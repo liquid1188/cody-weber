@@ -1,0 +1,6 @@
+{
+  "name": "cody-weber-site",
+  "private": true,
+  "scripts": { "build": "eleventy", "serve": "eleventy --serve" },
+  "devDependencies": { "@11ty/eleventy": "^3.1.2" }
+}

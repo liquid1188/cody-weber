@@ -1,0 +1,44 @@
+---
+layout: base.njk
+title: Media
+---
+<section class="page-head wrap">
+  <p class="kicker">Media</p>
+  <h1>Watch, listen, look.</h1>
+</section>
+
+<section class="wrap">
+  <h2 class="list-h" id="video">Video</h2>
+  <div class="vids">
+    {% for v in media.videos %}
+    <figure class="vid reveal">
+      {% if v.youtube %}<iframe src="https://www.youtube-nocookie.com/embed/{{ v.youtube }}" title="{{ v.title }}" allowfullscreen loading="lazy"></iframe>
+      {% else %}<div class="screen"><span class="play" aria-hidden="true"></span></div>{% endif %}
+      <figcaption><strong>{{ v.title }}</strong><span>{{ v.detail }}</span></figcaption>
+    </figure>
+    {% endfor %}
+  </div>
+
+  <h2 class="list-h" id="audio">Audio</h2>
+  <ol class="tracks">
+    {% for a in media.audio %}
+    <li class="track">
+      <button class="track-play" type="button" aria-label="Play {{ a.title }}"{% if not a.src %} disabled{% endif %} data-src="{{ a.src }}"></button>
+      <span class="track-n">{{ loop.index }}</span>
+      <span class="track-t"><strong>{{ a.title }}</strong><em>{{ a.detail }}</em></span>
+      <span class="track-bar"><span></span></span>
+    </li>
+    {% endfor %}
+  </ol>
+
+  <h2 class="list-h" id="photos">Headshots and production photos</h2>
+  <div class="photos">
+    {% for p in media.photos %}
+    <figure class="ph reveal">
+      {% if p.src %}<a href="{{ p.src | url }}" download><img src="{{ p.src | url }}" alt="{{ p.caption }}" loading="lazy"></a>
+      {% else %}<div class="ph-empty"></div>{% endif %}
+      <figcaption>{{ p.caption }}</figcaption>
+    </figure>
+    {% endfor %}
+  </div>
+</section>

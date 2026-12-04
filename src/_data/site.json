@@ -1,0 +1,14 @@
+{
+  "name": "Cody Weber",
+  "voice": "Tenor",
+  "lines": ["Opera", "Musical Theatre", "Concert"],
+  "region": "Southern California",
+  "email_public": false,
+  "web3forms_key": "REPLACE_WITH_CODY_KEY",
+  "intro": "Cody Weber is a tenor and actor in Southern California, preparing for a professional career in opera and musical theatre. He is also a pianist, organist, and instrumentalist, and he brings that musicianship to every role he sings.",
+  "headshot": "",
+  "social": [
+    { "label": "Instagram", "url": "#" },
+    { "label": "YouTube", "url": "#" }
+  ]
+}

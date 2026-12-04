@@ -1,0 +1,33 @@
+{
+  "opera": {
+    "label": "Opera",
+    "note": "Roles performed, roles prepared, and arias.",
+    "groups": [
+      { "heading": "Roles", "items": [ { "a": "Role name", "b": "Opera · Composer", "tag": "Performed" }, { "a": "Role name", "b": "Opera · Composer", "tag": "Prepared" } ] },
+      { "heading": "Arias", "items": [ { "a": "Aria title", "b": "Opera · Composer" }, { "a": "Aria title", "b": "Opera · Composer" } ] }
+    ]
+  },
+  "theatre": {
+    "label": "Musical Theatre",
+    "note": "Roles and audition songs, by style.",
+    "groups": [
+      { "heading": "Roles", "items": [ { "a": "Role name", "b": "Show · Composer", "tag": "Performed" } ] },
+      { "heading": "Audition book", "items": [ { "a": "Song title", "b": "Show · Golden Age" }, { "a": "Song title", "b": "Show · Contemporary" } ] }
+    ]
+  },
+  "concert": {
+    "label": "Concert & Art Song",
+    "note": "Oratorio, sacred works, and song.",
+    "groups": [
+      { "heading": "Oratorio and sacred", "items": [ { "a": "Work title", "b": "Composer" } ] },
+      { "heading": "Art song", "items": [ { "a": "Song or cycle", "b": "Composer · Language" } ] }
+    ]
+  },
+  "keyboard": {
+    "label": "At the Keyboard",
+    "note": "Piano, organ, and other instruments.",
+    "groups": [
+      { "heading": "Piano and organ", "items": [ { "a": "Work title", "b": "Composer · Piano" }, { "a": "Work title", "b": "Composer · Organ" } ] }
+    ]
+  }
+}

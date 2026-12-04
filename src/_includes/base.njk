@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" id="vp" content="width=device-width, initial-scale=1">
+<script>try{if(localStorage.getItem('cw-desktop')==='1'){document.getElementById('vp').setAttribute('content','width=1280');}}catch(e){}</script>
+<meta name="robots" content="noindex, nofollow">
+<title>{% if title %}{{ title }} · {% endif %}{{ site.name }}, {{ site.voice }}</title>
+<meta name="description" content="{{ site.name }}, tenor and actor. Opera, musical theatre, and concert in {{ site.region }}.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;1,6..96,400;1,6..96,500&family=Figtree:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ '/assets/css/site.css' | url }}">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230b0b0e'/%3E%3Ctext x='32' y='44' font-family='Georgia' font-size='34' text-anchor='middle' fill='%23d6b46f'%3ECW%3C/text%3E%3C/svg%3E">
+</head>
+<body class="page-{{ page.fileSlug or 'home' }}">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="mark" href="{{ '/' | url }}"><span class="mark-name">Cody Weber</span><span class="mark-voice">Tenor</span></a>
+  <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" class="nav">
+    {% set links = [["About","/about/"],["Schedule","/schedule/"],["Media","/media/"],["Repertoire","/repertoire/"],["Résumé","/resume/"],["Contact","/contact/"]] %}
+    {% for l in links %}<a href="{{ l[1] | url }}"{% if page.url == l[1] %} aria-current="page"{% endif %}>{{ l[0] }}</a>{% endfor %}
+  </nav>
+</header>
+<main id="main">
+{{ content | safe }}
+</main>
+<footer class="foot">
+  <div class="foot-in">
+    <div class="foot-name">Cody Weber <em>tenor</em></div>
+    <nav class="foot-links">
+      {% for l in links %}<a href="{{ l[1] | url }}">{{ l[0] }}</a>{% endfor %}
+    </nav>
+    <div class="foot-social">{% for s in site.social %}<a href="{{ s.url }}">{{ s.label }}</a>{% endfor %}</div>
+  </div>
+  <div class="foot-base">
+    <span>© 2026 Cody Weber</span>
+    <button class="desk-toggle" type="button">View desktop version</button>
+    <a href="https://lickitysplitweb.com" class="credit">Site by Lickity Split Web Design</a>
+  </div>
+</footer>
+<script src="{{ '/assets/js/site.js' | url }}"></script>
+</body>
+</html>

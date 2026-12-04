@@ -1,0 +1,46 @@
+---
+layout: base.njk
+title: Résumé
+---
+<section class="page-head wrap">
+  <p class="kicker">Résumé</p>
+  <h1>Credits</h1>
+  <div class="acts">
+    <a class="btn btn-gold" href="{{ credits.resume_pdf | url if credits.resume_pdf else '#' }}"{% if credits.resume_pdf %} download{% endif %}>Download résumé (PDF)</a>
+    <a class="btn btn-line" href="{{ '/media/#photos' | url }}">Headshots</a>
+  </div>
+</section>
+
+<section class="wrap">
+  <article class="program">
+    <header class="program-head">
+      <p class="program-eyebrow">The Company</p>
+      <h2>Cody Weber</h2>
+      <p class="program-sub">Tenor</p>
+      <dl class="program-stats">
+        <div><dt>Voice</dt><dd>{{ credits.stats.voice }}</dd></div>
+        <div><dt>Based in</dt><dd>{{ credits.stats.based }}</dd></div>
+        {% if credits.stats.height %}<div><dt>Height</dt><dd>{{ credits.stats.height }}</dd></div>{% endif %}
+        {% if credits.stats.union %}<div><dt>Union</dt><dd>{{ credits.stats.union }}</dd></div>{% endif %}
+      </dl>
+    </header>
+    {% for s in credits.sections %}
+    <section class="program-sec">
+      <h3>{{ s.heading }}</h3>
+      <table>
+        <tbody>
+        {% for r in s.rows %}<tr><td class="c-role">{{ r.role }}</td><td class="c-show"><em>{{ r.show }}</em></td><td class="c-co">{{ r.company }}</td><td class="c-yr">{{ r.year }}</td></tr>{% endfor %}
+        </tbody>
+      </table>
+    </section>
+    {% endfor %}
+    <section class="program-sec">
+      <h3>Training</h3>
+      <ul class="program-list">{% for t in credits.training %}<li><span>{{ t.a }}</span><span>{{ t.b }}</span></li>{% endfor %}</ul>
+    </section>
+    <section class="program-sec">
+      <h3>Special skills</h3>
+      <p class="program-skills">{{ credits.skills }}</p>
+    </section>
+  </article>
+</section>

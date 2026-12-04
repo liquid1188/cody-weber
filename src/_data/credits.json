@@ -1,0 +1,15 @@
+{
+  "stats": { "voice": "Tenor", "based": "Southern California", "height": "", "union": "" },
+  "sections": [
+    { "heading": "Opera", "rows": [ { "role": "Role", "show": "Production", "company": "Company", "year": "Year" } ] },
+    { "heading": "Musical Theatre", "rows": [ { "role": "Role", "show": "Production", "company": "Company", "year": "Year" } ] },
+    { "heading": "Concert", "rows": [ { "role": "Tenor soloist", "show": "Work", "company": "Ensemble", "year": "Year" } ] }
+  ],
+  "training": [
+    { "a": "Degree, Voice", "b": "University · May 2027" },
+    { "a": "Voice teacher", "b": "Name" },
+    { "a": "Acting and movement", "b": "Teachers or programs" }
+  ],
+  "skills": "Pianist · Organist · Instrumentalist · Languages and dialects to add",
+  "resume_pdf": ""
+}

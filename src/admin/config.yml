@@ -1,0 +1,53 @@
+backend:
+  name: github
+  repo: liquid1188/cody-weber
+  branch: main
+media_folder: src/assets/img
+public_folder: /assets/img
+collections:
+  - name: settings
+    label: Site
+    files:
+      - name: site
+        label: Home and contact
+        file: src/_data/site.json
+        fields:
+          - { name: intro, label: Short introduction, widget: text }
+          - { name: headshot, label: Main headshot, widget: image, required: false }
+          - { name: social, label: Social links, widget: list, fields: [ { name: label, label: Name }, { name: url, label: Link } ] }
+      - name: performances
+        label: Schedule
+        file: src/_data/performances.json
+        fields:
+          - name: items
+            label: Performances
+            widget: list
+            root: true
+            fields:
+              - { name: when, label: Upcoming or past, widget: select, options: [upcoming, past] }
+              - { name: date, label: Date }
+              - { name: title, label: Role or billing }
+              - { name: work, label: Production or program }
+              - { name: company, label: Company, required: false }
+              - { name: venue, label: Venue and city, required: false }
+              - { name: kind, label: Kind, widget: select, options: [Opera, Musical Theatre, Concert, Recital, Keyboard] }
+      - name: media
+        label: Media
+        file: src/_data/media.json
+        fields:
+          - { name: videos, label: Videos, widget: list, fields: [ { name: title, label: Title }, { name: detail, label: Detail }, { name: youtube, label: YouTube video ID, required: false } ] }
+          - { name: audio, label: Audio, widget: list, fields: [ { name: title, label: Title }, { name: detail, label: Detail }, { name: src, label: Audio file, widget: file, required: false } ] }
+          - { name: photos, label: Photos, widget: list, fields: [ { name: caption, label: Caption }, { name: src, label: Photo, widget: image, required: false } ] }
+      - name: credits
+        label: Résumé
+        file: src/_data/credits.json
+        fields:
+          - { name: resume_pdf, label: Résumé PDF, widget: file, required: false }
+          - { name: skills, label: Special skills }
+          - name: sections
+            label: Credit sections
+            widget: list
+            fields:
+              - { name: heading, label: Heading }
+              - { name: rows, label: Credits, widget: list, fields: [ { name: role, label: Role }, { name: show, label: Production }, { name: company, label: Company }, { name: year, label: Year } ] }
+          - { name: training, label: Training, widget: list, fields: [ { name: a, label: Item }, { name: b, label: Detail } ] }
