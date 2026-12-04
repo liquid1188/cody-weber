@@ -19,16 +19,7 @@
     location.reload();
   });
 
-  // spotlight follows pointer on the hero
-  var stage = document.querySelector('[data-spot]');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (stage && !reduce) {
-    stage.addEventListener('pointermove', function (e) {
-      var r = stage.getBoundingClientRect();
-      stage.style.setProperty('--sx', ((e.clientX - r.left) / r.width * 100) + '%');
-      stage.style.setProperty('--sy', ((e.clientY - r.top) / r.height * 100) + '%');
-    });
-  }
 
   // reveal
   var els = document.querySelectorAll('.reveal');
